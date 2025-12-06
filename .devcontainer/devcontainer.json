@@ -1,0 +1,44 @@
+{
+  "name": "Fullstack Node (PNPM & Zsh & Plugins)",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-22.04",
+
+  // 1. 在这里设置环境变量开关
+  // 选项: "GLOBAL" (国际/默认) 或 "CN" (中国大陆)
+  "containerEnv": {
+    "REGION": "CN"
+  },
+
+  "features": {
+    "ghcr.io/devcontainers/features/common-utils:2": {
+      "installZsh": true,
+      "configureZshAsDefaultShell": true,
+      "installOhMyZsh": true,
+      "username": "vscode"
+    },
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "lts",
+      "nvmVersion": "latest",
+      "pnpmVersion": "latest",
+      "installYarn": false
+    }
+  },
+
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "zsh",
+        "editor.formatOnSave": true
+      },
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "oderwat.indent-rainbow",
+        "mhutchie.git-graph"
+      ]
+    }
+  },
+
+  "remoteUser": "vscode"
+}
